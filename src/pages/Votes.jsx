@@ -167,7 +167,7 @@ const Votes = () => {
         offset: (pageNum - 1) * 20
       });
 
-      const url = `${process.env.REACT_APP_API_URL}/votes/get-all-votes?${queryParams}`;
+      const url = `${import.meta.env.REACT_APP_API_URL}/votes/get-all-votes?${queryParams}`;
 
       const response = await fetch(url);
       if (!response.ok) {

@@ -60,7 +60,7 @@ const TestSources = () => {
       try {
         const apiKey = getApiKey();
         const response = await fetch(
-          `${process.env.REACT_APP_API_URL}/metadata/valid-sources?key=${apiKey}`
+          `${import.meta.env.REACT_APP_API_URL}/metadata/valid-sources?key=${apiKey}`
         );
 
         if (!response.ok) {
@@ -100,7 +100,7 @@ const TestSources = () => {
       }
 
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/test/${selectedSource}?${
+        `${import.meta.env.REACT_APP_API_URL}/test/${selectedSource}?${
           selectedSource === "text" ? "text" : "query"
         }=${encodeURIComponent(query)}&key=${apiKey}`
       );

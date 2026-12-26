@@ -168,7 +168,7 @@ const Pairs = () => {
     try {
       const apiKey = getApiKey();
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/metadata?key=${apiKey}`
+        `${import.meta.env.REACT_APP_API_URL}/metadata?key=${apiKey}`
       );
 
       if (!response.ok) {
@@ -212,7 +212,7 @@ const Pairs = () => {
     try {
       const apiKey = getApiKey();
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/metadata/valid-types?key=${apiKey}`
+        `${import.meta.env.REACT_APP_API_URL}/metadata/valid-types?key=${apiKey}`
       );
 
       if (!response.ok) {
@@ -250,7 +250,7 @@ const Pairs = () => {
         });
 
         const response = await fetch(
-          `${process.env.REACT_APP_API_URL}/pairs/get-all-pairs?${queryParams}`
+          `${import.meta.env.REACT_APP_API_URL}/pairs/get-all-pairs?${queryParams}`
         );
 
         if (response.status === 401) {
@@ -320,7 +320,7 @@ const Pairs = () => {
       setIsDeleting(true);
       const apiKey = getApiKey();
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/pairs/delete-pair?id=${pairId}&key=${apiKey}`,
+        `${import.meta.env.REACT_APP_API_URL}/pairs/delete-pair?id=${pairId}&key=${apiKey}`,
         {
           method: "DELETE"
         }
@@ -362,7 +362,7 @@ const Pairs = () => {
       });
 
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL}${endpoint}?${queryParams}`
+        `${import.meta.env.REACT_APP_API_URL}${endpoint}?${queryParams}`
       );
 
       if (!response.ok) {
@@ -392,7 +392,7 @@ const Pairs = () => {
       // Add images to the newly generated pairs
       setIsAddingImages(true);
       const addImagesResponse = await fetch(
-        `${process.env.REACT_APP_API_URL}/pairs/add-images?key=${apiKey}`,
+        `${import.meta.env.REACT_APP_API_URL}/pairs/add-images?key=${apiKey}`,
         {
           method: "GET"
         }
